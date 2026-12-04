@@ -69,6 +69,7 @@ em { font-style: italic; }
 .note { font-size: 0.84em; padding-left: 1em; border-left: 1px solid var(--rule); }
 .note::before { content: "Note. "; font-variant-caps: all-small-caps; letter-spacing: 0.06em; }
 .verse { white-space: pre-line; font-style: italic; }
+.verse.figure { white-space: pre; font: 0.8em/1.5 ui-monospace, Menlo, monospace; }
 
 /* sense lines: short lines need less space between them than a full paragraph, and the block
    stands a little in from the left so that the page balances */
@@ -235,7 +236,7 @@ function drawUnit(u, prose) {
   if (u.kind === "head") return el("div", "unit head", u.text);
   const d = el("div", "unit" + (u.para ? " para" : ""));
   if (u.kind === "note") { d.classList.add("note"); d.textContent = u.text; return d; }
-  if (u.kind === "verse") { d.classList.add("verse"); d.textContent = u.lines.join("\n"); return d; }
+  if (u.kind === "verse") { d.classList.add("verse"); d.textContent = u.lines.join("\n"); if (d.textContent.includes("|—")) d.classList.add("figure"); return d; }
   if (prose) {
     let last = "";
     u.pieces.forEach((piece) => pieceText(piece).forEach((s) => {
