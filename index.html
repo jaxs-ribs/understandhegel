@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understand Hegel</title>
+<meta name="description" content="Hegel’s books, every sentence laid out by its grammar.">
+<style>
+/* The front page: one sentence, as printed or in sense lines, then every book. The sense lines
+   are drawn as the reader draws them (reader.html: .piece, .l, the guides). */
+@font-face { font-family: "Literata"; src: url("fonts/Literata[opsz,wght].ttf") format("truetype"); font-weight: 200 900; font-style: normal; font-display: block; }
+@font-face { font-family: "Literata"; src: url("fonts/Literata-Italic[opsz,wght].ttf") format("truetype"); font-weight: 200 900; font-style: italic; font-display: block; }
+:root {
+  --paper: #f7f5ef; --ink: #161514; --muted: #5a5650; --rule: rgba(22, 21, 20, 0.16); --guide: rgba(22, 21, 20, 0.5); --step: 1.05em;
+  font-family: "Literata", "Iowan Old Style", Charter, Georgia, serif; font-optical-sizing: auto;
+}
+:root[data-theme="dark"] { --paper: #121110; --ink: #ece7db; --muted: #a8a194; --rule: rgba(236, 231, 219, 0.18); --guide: rgba(236, 231, 219, 0.5); color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-size: 17px; line-height: 1.5; }
+main { max-width: 46rem; margin: 0 auto; padding: 9vh 40px 96px; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+.say { color: var(--muted); font-style: italic; font-size: 0.88em; margin-bottom: 1.2em; }
+.example { font-size: 1.06em; }
+.wall { max-width: 34em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.sense { line-height: 1.36; }
+.piece { position: relative; }
+.piece + .piece { margin-top: 0.3em; }
+.l { padding-left: calc(var(--lv) * var(--step) + 1.2em); text-indent: -1.2em; }
+svg.guides { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+svg.guides path { fill: none; stroke: var(--guide); stroke-width: 1; shape-rendering: crispEdges; }
+.under { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; margin-top: 1.3em; }
+.switch { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--guide); }
+.switch:hover { text-decoration-color: var(--ink); }
+.source { color: var(--muted); font-size: 0.82em; font-variant-caps: all-small-caps; letter-spacing: 0.08em; }
+
+.shelf { margin-top: 6em; }
+.continue { display: flex; align-items: baseline; gap: 0.8em; margin-bottom: 3em; padding: 0.8em 1em; border: 1px solid var(--ink); border-radius: 8px; }
+.continue .k, .period { font-variant-caps: all-small-caps; letter-spacing: 0.12em; color: var(--muted); font-size: 0.85em; }
+.continue b { font-weight: 500; }
+.continue small { color: var(--muted); font-style: italic; margin-left: auto; }
+ol { list-style: none; padding: 0; margin: 0; }
+.period { padding: 2.4em 0 0.5em; border-bottom: 1px solid var(--ink); }
+.period:first-child { padding-top: 0; }
+.row { display: grid; grid-template-columns: 1fr auto 6.5em; gap: 0 2.5em; align-items: baseline; padding: 0.6em 0; border-bottom: 1px solid var(--rule); }
+.row:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.row b { font-weight: 500; }
+.row em { display: block; color: var(--muted); font-size: 0.85em; }
+.row .y, .row .n { color: var(--muted); font-size: 0.88em; font-variant-numeric: oldstyle-nums; text-align: right; white-space: nowrap; }
+
+.foot { margin-top: 5em; color: var(--muted); font-size: 0.82em; font-style: italic; display: grid; gap: 0.3em; }
+.foot a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+</style>
+</head>
+<body>
+<main>
+  <p class="say">Hegel’s sentences are hard to parse as printed. Try this one:</p>
+  <div class="example">
+    <p class="wall" id="wall">The living substance, further, is that being which is truly subject, or, what is the same thing, is truly realised and actual (wirklich) solely in the process of positing itself, or in mediating with its own self its transitions from one state or position to the opposite.</p>
+    <div class="sense" id="sense" hidden></div>
+  </div>
+  <div class="under">
+    <button class="switch" id="switch" type="button">Read it in sense lines →</button>
+    <span class="source">The Phenomenology of Mind · Preface</span>
+  </div>
+
+  <section class="shelf">
+    <a id="continue" class="continue" hidden></a>
+    <ol id="list"></ol>
+  </section>
+
+  <footer class="foot">
+    <p>In a book, → or space turns the page and t switches between text and sense lines.</p>
+    <p>The translations are public domain, from <a href="https://www.gutenberg.org/ebooks/author/2161">Project Gutenberg</a> and <a href="https://archive.org/search?query=creator%3A%28Hegel%29+AND+mediatype%3Atexts">archive.org</a>. So is this site: if it goes down, <a href="https://github.com/jaxs-ribs/understandhegel">copy it</a> and put it back up.</p>
+  </footer>
+</main>
+<script id="example" type="application/json">[[[0, [["The living substance,", false]]], [1, [["further,", false]]], [0, [["is that being", false]]], [2, [["which is truly subject,", false]]], [1, [["or,", false]]], [2, [["what is the same thing,", false]]], [2, [["is", false]]], [4, [["truly realised", false]]], [3, [["and", false]]], [4, [["actual (wirklich)", false]]], [4, [["solely in the process", false]]], [5, [["of positing", false]]], [6, [["itself,", false]]], [3, [["or", false]]], [4, [["in mediating", false]]], [5, [["with its own self", false]]], [5, [["its transitions", false]]], [6, [["from", false]]], [7, [["one state", false]]], [6, [["or", false]]], [7, [["position", false]]], [6, [["to the opposite.", false]]]]]</script>
+<script id="books" type="application/json">[{"slug": "phenomenology-of-mind", "title": "The Phenomenology of Mind", "year": "1807", "period": "Books", "words": 219293}, {"slug": "philosophy-of-right", "title": "The Philosophy of Right", "year": "1821", "period": "Books", "words": 117977}, {"slug": "philosophy-of-religion-1", "title": "The Philosophy of Religion: Volume I", "year": "1821–31", "period": "Lectures", "words": 116896}, {"slug": "philosophy-of-religion-2", "title": "The Philosophy of Religion: Volume II", "year": "1821–31", "period": "Lectures", "words": 120431}, {"slug": "philosophy-of-religion-3", "title": "The Philosophy of Religion: Volume III", "year": "1821–31", "period": "Lectures", "words": 122348}, {"slug": "philosophy-of-history", "title": "The Philosophy of History", "year": "1822–31", "period": "Lectures", "words": 178884}]</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const get = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+document.documentElement.dataset.theme = get("hegel:theme") || "light";
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+/* ---------- the example, drawn as the reader draws sense lines ---------- */
+const EXAMPLE = JSON.parse($("example").textContent);
+for (const lines of EXAMPLE) {
+  const block = el("div", "piece");
+  for (const [lv, segs] of lines) {
+    const line = el("div", "l", segs.map(([t]) => t).join(""));
+    line.style.setProperty("--lv", lv);
+    line.dataset.lv = lv;
+    block.append(line);
+  }
+  $("sense").append(block);
+}
+/* the guides (from reader.html): a thin line from a phrase down to the phrases that hang on it
+   from two or more lines away, with a tick at each */
+function guides(block) {
+  block.querySelector("svg")?.remove();
+  const lines = [...block.querySelectorAll(":scope > .l")];
+  if (lines.length < 3) return;
+  const base = block.getBoundingClientRect();
+  const geo = lines.map((l) => {
+    const range = document.createRange();
+    range.selectNodeContents(l);
+    const r = range.getClientRects()[0] || l.getBoundingClientRect();
+    return { lv: +l.dataset.lv, x: Math.round(r.left - base.left), bottom: r.bottom - base.top, mid: Math.round((r.top + r.bottom) / 2 - base.top) + 0.5 };
+  });
+  const kids = new Map();
+  geo.forEach((g, i) => {
+    if (!g.lv) return;
+    for (let j = i - 1; j >= 0; j--) {
+      if (geo[j].lv === g.lv - 1) { if (!kids.has(j)) kids.set(j, []); kids.get(j).push(i); return; }
+      if (geo[j].lv < g.lv - 1) return;
+    }
+  });
+  let d = "";
+  for (const [p, cs] of kids) {
+    if (cs[cs.length - 1] === p + 1) continue;
+    const x = geo[p].x + 3.5, y0 = Math.round(geo[p].bottom) + 1;
+    d += `M${x} ${y0}V${geo[cs[cs.length - 1]].mid}`;
+    for (const c of cs) { const end = geo[c].x - 7; if (end > x + 2) d += `M${x} ${geo[c].mid}H${end}`; }
+  }
+  if (!d) return;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "guides");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", d);
+  svg.append(path);
+  block.prepend(svg);
+}
+let lined = false;
+function show(lines) {
+  lined = lines;
+  $("wall").hidden = lines;
+  $("sense").hidden = !lines;
+  $("switch").textContent = lines ? "← Back to the text" : "Read it in sense lines →";
+  if (lines) for (const b of $("sense").querySelectorAll(".piece")) guides(b);
+}
+$("switch").addEventListener("click", () => show(!lined));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "t" && !e.metaKey && !e.ctrlKey && !e.altKey) show(!lined);
+});
+document.fonts.ready.then(() => { if (lined) show(true); });
+
+/* ---------- the shelf ---------- */
+const BOOKS = JSON.parse($("books").textContent) || [];
+const percent = (x) => (x >= 0.01 ? Math.round(x * 100) + "%" : "");
+const last = get("hegel:last");
+const lastBook = last && BOOKS.find((b) => b.slug === last.slug);
+if (lastBook) {
+  const c = $("continue");
+  c.href = lastBook.slug + ".html";
+  c.append(el("span", "k", "Continue"), el("b", null, lastBook.title.split(": ")[0]));
+  c.append(el("small", null, [last.where, last.n != null ? "§ " + last.n : "", percent(get("hegel:" + lastBook.slug + ":done"))].filter(Boolean).join(" · ")));
+  c.hidden = false;
+}
+const list = $("list");
+let period = null;
+for (const b of BOOKS) {
+  if (b.period !== period) list.append(el("li", "period", period = b.period));
+  const a = el("a", "row");
+  a.href = b.slug + ".html";
+  const [main, sub] = b.title.split(": ");
+  const t = el("span");
+  t.append(el("b", null, main));
+  if (sub) t.append(el("em", null, sub));
+  const pages = Math.max(10, Math.round(b.words / 300 / 10) * 10);   // a printed page holds about 300 words
+  a.append(t, el("span", "y", b.year), el("span", "n", [pages + " pages", percent(get("hegel:" + b.slug + ":done"))].filter(Boolean).join(" · ")));
+  const li = el("li");
+  li.append(a);
+  list.append(li);
+}
+</script>
+</body>
+</html>
